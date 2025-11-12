@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Monochrome version for Safari pinned-tab mask-icon -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g fill="#000000">
+    <!-- Rounded squircle background (as mask solid) -->
+    <path d="M128 32h256c53 0 96 43 96 96v256c0 53-43 96-96 96H128c-53 0-96-43-96-96V128c0-53 43-96 96-96z"/>
+    <!-- Stylized mountain silhouette (cut-in look achieved by overlap) -->
+    <path d="M96 360 L204 220 L252 280 L308 210 L416 360 Z" fill="#ffffff"/>
+    <!-- Snow cap -->
+    <path d="M204 220 L236 255 L252 242 L264 252 L308 210 L284 184 L264 196 L248 186 Z" fill="#000000"/>
+  </g>
+</svg>

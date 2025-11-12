@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harmoni Malang — Keberagaman Budaya Kabupaten Malang</title>
+  <meta name="description" content="Menjelajahi keberagaman budaya Kabupaten Malang: kuliner, busana, kesenian, pekerjaan, adat Yadnya Kasada, dan nilai yang dibangun. Dilengkapi kuis interaktif." />
+  <meta name="theme-color" content="#2f6ea8" />
+  <meta property="og:title" content="Harmoni Malang — Keberagaman Budaya Kabupaten Malang" />
+  <meta property="og:description" content="Kuliner, busana, kesenian, pekerjaan, adat, dan nilai di Kabupaten Malang. Termasuk kuis interaktif dan tautan penjelasan lengkap." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/8/8b/Mount_Bromo_wide_panorama.jpg" />
+
+  <!-- App Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#2f6ea8">
+  <meta name="msapplication-TileColor" content="#2f6ea8" />
+  <meta name="apple-mobile-web-app-title" content="Harmoni Malang" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" crossorigin="anonymous">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+
+  <style>
+    :root {
+      --primary: #2f6ea8; /* biru sejuk */
+      --primary-600: #2a6093;
+      --bg-soft: #f5f7fb; /* abu-abu muda */
+      --card-bg: #ffffff; /* putih */
+      --text: #1f2d3d;
+      --muted: #6b7b8c;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.06);
+      --shadow-md: 0 16px 30px rgba(0,0,0,0.10);
+      --radius: 14px;
+    }
+
+    
+
+    html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); background-color: #fff; }
+
+  /* Skip link */
+  .skip-link { position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  .skip-link:focus { left:12px; top:12px; width:auto; height:auto; padding:.5rem .75rem; background:#fff; color:#000; border-radius:999px; box-shadow: var(--shadow-sm); z-index: 1100; }
+
+    /* Navbar */
+  .navbar { box-shadow: var(--shadow-sm); background: linear-gradient(90deg, rgba(255,255,255,0.92), rgba(255,255,255,0.88)) !important; backdrop-filter: saturate(180%) blur(12px); transition: box-shadow .25s ease, background-color .25s ease, padding .28s ease, transform .28s ease; }
+    .navbar:after { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, var(--primary) 0%, #6ba7d6 50%, var(--primary) 100%); opacity:.35; }
+    .navbar-brand { font-weight: 700; color: var(--primary) !important; letter-spacing: .3px; display:flex; align-items:center; gap:.5rem; }
+    .navbar-brand span { font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color: var(--muted); display:block; line-height:1; }
+    .navbar-brand i { font-size:1.2rem; color: var(--primary); }
+    .nav-link { color: var(--muted) !important; font-weight: 600; position:relative; padding:.6rem 1rem; }
+    .nav-link:before { content:''; position:absolute; left:1rem; right:1rem; bottom:6px; height:2px; background: var(--primary); transform:scaleX(0); transform-origin:left; transition:.35s ease; border-radius:2px; }
+    .nav-link:hover:before, .nav-link:focus:before { transform:scaleX(1); }
+    .nav-link:hover, .nav-link:focus { color: var(--primary) !important; }
+  .nav-link.active { color: #fff !important; background: var(--primary); border-radius: 999px; box-shadow: 0 3px 10px -2px rgba(47,110,168,.4); }
+  /* Elevated shadow when page is scrolled */
+  .navbar.scrolled { box-shadow: 0 8px 24px rgba(0,0,0,.12), 0 1px 0 rgba(47,110,168,.18) inset; background: rgba(255,255,255,0.96) !important; }
+    .nav-link.active:before { display:none; }
+    /* Shrink effect */
+  .navbar.shrink { padding-top:.25rem; padding-bottom:.25rem; }
+  .navbar.shrink .navbar-brand i { font-size:1rem; transition: font-size .28s ease; }
+  .navbar.shrink .navbar-brand { transform: translateY(-1px); }
+  .navbar.shrink .nav-link { padding:.45rem .9rem; }
+  
+    /* Scroll progress bar */
+  #scrollProgress { position:fixed; top:0; left:0; width:100%; height:3px; z-index:1031; background:rgba(0,0,0,.08); backdrop-filter: blur(3px); opacity:0; transform: translateY(-6px); transition: opacity .4s ease, transform .45s ease; }
+  #scrollProgress.visible { opacity:1; transform: translateY(0); }
+  #scrollProgress span { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--primary),#6ba7d6); border-radius:0 4px 4px 0; transition:width .15s ease-out, background .4s ease; }
+
+    /* Offset untuk fixed-top navbar */
+    body { padding-top: 72px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 74vh;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #0b1724 url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Mount_Bromo_wide_panorama.jpg') center/cover no-repeat;
+      background-attachment: scroll;
+    }
+    /* Soft shadow/aurora overlay for hero */
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(120% 70% at 50% -20%, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 60%),
+        radial-gradient(100% 60% at 100% 0%, rgba(47,110,168,.25) 0%, rgba(47,110,168,0) 60%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.5));
+    }
+.wave-divider { position:absolute; left:0; right:0; bottom:0; pointer-events:none; }
+  .hero-inner { position: relative; z-index: 1; text-align: center; padding: 2rem; max-width: 960px; }
+    .hero h1 { font-weight: 700; font-size: clamp(1.8rem, 2.8rem + 1vw, 3.25rem); line-height: 1.2; }
+  .hero p { font-size: clamp(1rem, .95rem + .4vw, 1.25rem); opacity: .95; }
+  .hero .lead-badges { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-top:1rem; }
+  .hero .lead-badges .badge { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35); color:#fff; }
+
+    /* Section wrappers */
+    section.section { padding: 64px 0; }
+    .section-alt { background: var(--bg-soft); }
+    .section-title { font-weight: 700; color: var(--primary); letter-spacing: .3px; }
+  .section-lead { color: var(--muted); max-width: 760px; }
+
+    /* Cards */
+    .info-card { border: none; border-radius: var(--radius); background: var(--card-bg); box-shadow: var(--shadow-sm); transition: transform .25s ease, box-shadow .25s ease; overflow: hidden; }
+    .info-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .info-card .card-img-top { height: 180px; object-fit: cover; }
+    .info-card .card-title { color: var(--text); font-weight: 700; }
+    .info-card .badge-tag { background: rgba(47,110,168,.12); color: var(--primary); }
+
+    /* Table styles */
+    .table thead th { background: #f0f4f9; color: #274b70; }
+    .table td, .table th { vertical-align: middle; }
+    .btn-compact { padding: .35rem .75rem; font-weight: 600; }
+
+    
+
+    /* Utilities */
+    .text-muted-2 { color: var(--muted) !important; }
+    .accent { color: var(--primary); }
+
+    /* Footer */
+    footer { background: #0f2236; color: #c9d5e3; }
+    footer a { color: #e7f0f9; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Small fade-in */
+    [data-reveal] { opacity: 0; transform: translateY(12px); transition: .6s ease; }
+    [data-reveal].visible { opacity: 1; transform: none; }
+
+  /* Back to top */
+  .back-to-top { position: fixed; right: 18px; bottom: 22px; display: none; border-radius: 999px; box-shadow: var(--shadow-md); }
+
+  /* Map */
+  #map { height: 420px; border-radius: 14px; box-shadow: var(--shadow-sm); }
+  .map-pin { display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--primary); color:#111; border-radius:12px; font-size:18px; padding:6px 8px; box-shadow: var(--shadow-sm); }
+  .map-pin span { transform: translateY(-1px); }
+
+    /* Stats */
+    .stat-card { background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 1rem 1.25rem; text-align:center; }
+    .stat-value { font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); color: var(--primary); }
+    .stat-label { color: var(--muted); font-weight: 600; letter-spacing: .3px; }
+
+    /* Responsive tweaks */
+    @media (max-width: 575.98px) {
+      .hero { min-height: 66vh; }
+      body { padding-top: 66px; }
+    }
+
+    /* Print */
+    @media print {
+      #scrollProgress, .back-to-top, .navbar:after { display:none !important; }
+      .hero { background: none !important; color: #000 !important; }
+      * { box-shadow: none !important; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#identifikasi">Lewati ke konten</a>
+  <div id="scrollProgress" aria-hidden="true"><span></span></div>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+  <a class="navbar-brand" href="#"><i class="bi bi-gem"></i>Harmoni Malang<span>Budaya & Harmoni</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#identifikasi"><i class="bi bi-list-ul me-1"></i>Identifikasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#evaluasi"><i class="bi bi-check2-circle me-1"></i>Evaluasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#peta"><i class="bi bi-map me-1"></i>Peta</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kesimpulan"><i class="bi bi-journal-text me-1"></i>Kesimpulan</a></li>
+        </ul>
+        
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner container">
+      <span class="badge rounded-pill bg-light text-dark mb-3 shadow-sm">Kabupaten Malang</span>
+      <h1>Harmoni dalam Keberagaman Budaya Kabupaten Malang</h1>
+      <p class="mt-2 mb-0">Menjelajahi Kekayaan, Merawat Toleransi di Tanah Arema.</p>
+      <div class="mt-3">
+        <a href="#identifikasi" class="btn btn-light btn-lg shadow-sm">Eksplor Identifikasi</a>
+      </div>
+    </div>
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100px;display:block;">
+        <path d="M0 64l60 10.7C120 85 240 107 360 101.3c120-5.3 240-37.3 360-42.6 120-5.7 240 16.3 360 16 120-.3 240-22.3 300-32l60-10.7V120H0z" fill="#ffffff" opacity="0.96" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- Identifikasi Section -->
+  <section id="identifikasi" class="section section-alt">
+    <div class="container">
+      <div class="row align-items-center mb-4">
+        <div class="col-lg-8" data-reveal>
+          <h2 class="section-title">Identifikasi Keberagaman</h2>
+          <p class="section-lead mb-2">Ragam budaya Malang tampak pada kuliner, busana, kesenian, mata pencaharian, ritual adat, hingga nilai yang menyatukan warganya. Klik "Detail Lengkap" pada setiap kartu untuk membuka halaman penjelasan khusus.</p>
+        </div>
+      </div>
+
+      <!-- Stats quick glance -->
+      <div class="row g-3 mb-4" data-reveal>
+        <div class="col-6 col-md-4">
+          <div class="stat-card">
+            <div class="stat-value" data-counter data-target="120">0</div>
+            <div class="stat-label">Kuliner & Olahan</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="stat-card">
+            <div class="stat-value" data-counter data-target="45">0</div>
+            <div class="stat-label">Seni & Tradisi</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-card">
+            <div class="stat-value" data-counter data-target="30">0</div>
+            <div class="stat-label">Destinasi Populer</div>
+          </div>
+        </div>
+      </div>
+
+  <div class="row g-4">
+        <!-- Card 1: Makanan Khas -->
+        <div class="col-sm-6 col-lg-4" data-reveal>
+          <div class="card info-card h-100">
+            <img class="card-img-top" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Bakso_bakar_malang.jpg" alt="Bakso bakar khas Malang" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h5 class="card-title mb-2">1. Makanan Khas</h5>
+              <span class="badge badge-tag rounded-pill mb-3">Kuliner</span>
+              <p class="card-text mb-2">Bakso Malang dan Rawon dikenal luas di Nusantara, mewakili kekayaan rasa dengan bumbu yang dalam.</p>
+              <a class="btn btn-sm btn-primary" href="kuliner.html">Detail Lengkap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Pakaian Adat -->
+        <div class="col-sm-6 col-lg-4" data-reveal>
+          <div class="card info-card h-100">
+            <img class="card-img-top" src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Karya_Busana_Nusantara_SMA_NEGERI_1_MALANG.jpg" alt="Karya busana Nusantara di Malang" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h5 class="card-title mb-2">2. Pakaian Adat</h5>
+              <span class="badge badge-tag rounded-pill mb-3">Busana</span>
+              <p class="card-text mb-2">Busana Malangan memadukan pengaruh Mataraman dan gaya modern, menghadirkan kesan anggun-wibawa.</p>
+              <a class="btn btn-sm btn-primary" href="busana.html">Detail Lengkap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Kesenian Daerah -->
+        <div class="col-sm-6 col-lg-4" data-reveal>
+          <div class="card info-card h-100">
+            <img class="card-img-top" src="https://upload.wikimedia.org/wikipedia/commons/a/af/Wayang_Topeng_Malangan_by_Anom_Harya.jpg" alt="Wayang Topeng Malangan (tari topeng)" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h5 class="card-title mb-2">3. Kesenian Daerah</h5>
+              <span class="badge badge-tag rounded-pill mb-3">Seni</span>
+              <p class="card-text mb-2">Tari Topeng Malangan menggabungkan drama, tari, musik, dan simbolisme karakter Panji.</p>
+              <a class="btn btn-sm btn-primary" href="kesenian.html">Detail Lengkap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Keberagaman Pekerjaan -->
+        <div class="col-sm-6 col-lg-4" data-reveal>
+          <div class="card info-card h-100">
+            <img class="card-img-top" src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Perkebunan_apel_Sumbergondo_-_panoramio.jpg" alt="Perkebunan apel Sumbergondo, Batu - Malang" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h5 class="card-title mb-2">4. Keberagaman Pekerjaan</h5>
+              <span class="badge badge-tag rounded-pill mb-3">Ekonomi</span>
+              <p class="card-text mb-2">Anak muda Malang bergerak di agrowisata, pariwisata alam, industri kreatif, dan jasa pendidikan.</p>
+              <a class="btn btn-sm btn-primary" href="pekerjaan.html">Detail Lengkap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Kebiasaan Adat Unik -->
+        <div class="col-sm-6 col-lg-4" data-reveal>
+          <div class="card info-card h-100">
+            <img class="card-img-top" src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Ritual_Yadnya_Kasada_Lereng_Bromo.jpg" alt="Ritual Yadnya Kasada di Bromo (Tengger)" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h5 class="card-title mb-2">5. Kebiasaan Adat Unik</h5>
+              <span class="badge badge-tag rounded-pill mb-3">Adat</span>
+              <p class="card-text mb-2">Yadnya Kasada adalah ritual persembahan Suku Tengger di kawah Bromo.</p>
+              <a class="btn btn-sm btn-primary" href="adat.html">Detail Lengkap</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Nilai yang Dibangun -->
+        <div class="col-sm-6 col-lg-4" data-reveal>
+          <div class="card info-card h-100">
+            <img class="card-img-top" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Malang_flower_carnival.jpg" alt="Malang Flower Carnival sebagai ruang kebersamaan" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h5 class="card-title mb-2">6. Nilai yang Dibangun</h5>
+              <span class="badge badge-tag rounded-pill mb-3">Nilai</span>
+              <p class="card-text mb-2">Nilai dasar budaya Malang menekankan kebersamaan, gotong royong, dan keselarasan alam.</p>
+              <a class="btn btn-sm btn-primary" href="nilai.html">Detail Lengkap</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evaluasi Section -->
+  <section id="evaluasi" class="section">
+    <div class="container">
+      <div class="row align-items-end mb-4">
+        <div class="col-lg-8" data-reveal>
+          <h2 class="section-title">Evaluasi Pemahaman</h2>
+          <p class="section-lead">Jawab pernyataan berikut dengan memilih tombol Benar atau Salah. Kamu akan mendapatkan umpan balik instan.</p>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div id="quiz-score" class="small text-muted">Skor: 0/5</div>
+        <button id="quiz-reset" class="btn btn-sm btn-outline-secondary" disabled>Reset</button>
+      </div>
+      <div class="table-responsive shadow-sm rounded-3">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="width:60px">No</th>
+              <th>Pernyataan</th>
+              <th style="width:220px" class="text-center">Aksi</th>
+              <th style="width:160px">Hasil</th>
+            </tr>
+          </thead>
+          <tbody id="quiz-body">
+            <tr>
+              <td>1</td>
+              <td>Tari Topeng Malangan berkarakter Panji dan dianggap sakral dalam tradisi lokal.</td>
+              <td class="text-center">
+                <div class="btn-group" role="group" aria-label="Aksi baris 1">
+                  <button class="btn btn-outline-success btn-compact" data-choice="Benar">Benar</button>
+                  <button class="btn btn-outline-danger btn-compact" data-choice="Salah">Salah</button>
+                </div>
+              </td>
+              <td><span class="badge bg-secondary-subtle text-dark" data-feedback>—</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Bakso Malang umumnya disajikan tanpa pelengkap seperti pangsit atau siomay.</td>
+              <td class="text-center">
+                <div class="btn-group" role="group" aria-label="Aksi baris 2">
+                  <button class="btn btn-outline-success btn-compact" data-choice="Benar">Benar</button>
+                  <button class="btn btn-outline-danger btn-compact" data-choice="Salah">Salah</button>
+                </div>
+              </td>
+              <td><span class="badge bg-secondary-subtle text-dark" data-feedback>—</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Ritual Yadnya Kasada mencerminkan nilai gotong royong dan relasi manusia dengan alam.</td>
+              <td class="text-center">
+                <div class="btn-group" role="group" aria-label="Aksi baris 3">
+                  <button class="btn btn-outline-success btn-compact" data-choice="Benar">Benar</button>
+                  <button class="btn btn-outline-danger btn-compact" data-choice="Salah">Salah</button>
+                </div>
+              </td>
+              <td><span class="badge bg-secondary-subtle text-dark" data-feedback>—</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Pariwisata modern tidak pernah menimbulkan dilema terhadap pelestarian adat di Malang.</td>
+              <td class="text-center">
+                <div class="btn-group" role="group" aria-label="Aksi baris 4">
+                  <button class="btn btn-outline-success btn-compact" data-choice="Benar">Benar</button>
+                  <button class="btn btn-outline-danger btn-compact" data-choice="Salah">Salah</button>
+                </div>
+              </td>
+              <td><span class="badge bg-secondary-subtle text-dark" data-feedback>—</span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Community-Based Tourism menempatkan warga lokal hanya sebagai objek pariwisata.</td>
+              <td class="text-center">
+                <div class="btn-group" role="group" aria-label="Aksi baris 5">
+                  <button class="btn btn-outline-success btn-compact" data-choice="Benar">Benar</button>
+                  <button class="btn btn-outline-danger btn-compact" data-choice="Salah">Salah</button>
+                </div>
+              </td>
+              <td><span class="badge bg-secondary-subtle text-dark" data-feedback>—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Peta Section -->
+  <section id="peta" class="section section-alt">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-lg-8" data-reveal>
+          <h2 class="section-title">Peta Interaktif Kabupaten Malang</h2>
+          <p class="section-lead">Eksplor lokasi penting yang terkait dengan keberagaman budaya: kawasan Bromo (Kasada), pusat kota Malang (pendidikan & festival), Batu (agrowisata apel), dan pantai selatan (Balekambang).</p>
+        </div>
+      </div>
+      <div id="map" data-reveal aria-label="Peta interaktif Kabupaten Malang"></div>
+      <div class="mt-3 small text-muted">
+        Data peta © <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> kontributor · Marker bersifat indikatif untuk konteks pembelajaran.
+      </div>
+    </div>
+  </section>
+
+  <!-- Kesimpulan Section -->
+  <section id="kesimpulan" class="section section-alt">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-lg-10" data-reveal>
+          <h2 class="section-title">Kesimpulan</h2>
+          <p class="section-lead">Keberagaman budaya Kabupaten Malang adalah sumber kekuatan sosial. Melalui kuliner, pakaian, seni, hingga ritual adat seperti Yadnya Kasada, kita belajar tentang saling menghormati, gotong royong, dan hidup selaras dengan alam. Harmoni tumbuh ketika perbedaan dirawat dengan pemahaman dan ruang dialog.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12" data-reveal>
+          <h3 class="h5 fw-bold mb-3">Studi Kasus: Tantangan dan Solusi Harmoni di Kabupaten Malang</h3>
+          <div class="p-4 bg-white rounded-4 shadow-sm">
+            <p class="mb-3">
+              <strong>Kasus 1 (Ekonomi/Adat):</strong> Tumbuhnya pariwisata modern—misalnya pembangunan vila di area serapan—sering berbenturan dengan pelestarian adat dan kelestarian lingkungan, terutama di kawasan yang memiliki nilai budaya tinggi seperti komunitas Suku Tengger dan masyarakat pesisir.
+            </p>
+            <p class="mb-3">
+              <strong>Kasus 2 (Sosial):</strong> Arus pendatang (mahasiswa/pekerja) di Malang dapat memicu gesekan dengan penduduk lokal (Arema), misalnya karena perbedaan budaya, gaya hidup, atau fanatisme suporter yang memanas pada momen tertentu.
+            </p>
+            <hr class="my-4" />
+            <p class="mb-2">
+              <strong>Solusi 1 (Regulasi):</strong> Terapkan regulasi tata ruang yang ketat melalui musyawarah yang melibatkan tokoh adat dan warga, serta dorong <em>Community-Based Tourism</em> agar warga lokal menjadi subjek—bukan sekadar objek—dalam rantai nilai pariwisata.
+            </p>
+            <p class="mb-0">
+              <strong>Solusi 2 (Kultural):</strong> Selenggarakan lebih banyak festival budaya kolaboratif yang mempertemukan komunitas pendatang dan lokal, difasilitasi oleh Pemkab Malang dan kampus-kampus, untuk membangun jembatan pemahaman dan kebanggaan bersama.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div>
+        <small>Dibuat untuk Tugas PPKN - Tirta Cahya Buana</small>
+      </div>
+      <div class="small text-muted-2">
+        <span>Foto: 
+          <a href="https://commons.wikimedia.org/wiki/File:Mount_Bromo_wide_panorama.jpg" target="_blank" rel="noopener">Hero © Hector Sevillano (CC BY 2.0)</a> ·
+          <a href="https://commons.wikimedia.org/wiki/File:Bakso_bakar_malang.jpg" target="_blank" rel="noopener">Bakso © Shinta amalia (CC BY-SA 4.0)</a> ·
+          <a href="https://commons.wikimedia.org/wiki/File:Karya_Busana_Nusantara_SMA_NEGERI_1_MALANG.jpg" target="_blank" rel="noopener">Busana © Ahdhani Fajar (CC BY-SA 4.0)</a> ·
+          <a href="https://commons.wikimedia.org/wiki/File:Wayang_Topeng_Malangan_by_Anom_Harya.jpg" target="_blank" rel="noopener">Topeng © Anom Harya (CC BY-SA 4.0)</a> ·
+          <a href="https://commons.wikimedia.org/wiki/File:Perkebunan_apel_Sumbergondo_-_panoramio.jpg" target="_blank" rel="noopener">Apel © snrtindar (CC BY-SA 3.0)</a> ·
+          <a href="https://commons.wikimedia.org/wiki/File:Ritual_Yadnya_Kasada_Lereng_Bromo.jpg" target="_blank" rel="noopener">Kasada © Patrik Cahyo (CC BY-SA 4.0)</a> ·
+          <a href="https://commons.wikimedia.org/wiki/File:Malang_flower_carnival.jpg" target="_blank" rel="noopener">Carnival © Shinta amalia (CC BY-SA 4.0)</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="btn btn-primary back-to-top" aria-label="Kembali ke atas">↑</button>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // Leaflet Map
+    const mapEl = document.getElementById('map');
+    if (mapEl) {
+      const map = L.map('map',{scrollWheelZoom:false}).setView([-7.9819,112.6265], 9); // pusat Malang
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap kontributor'
+      }).addTo(map);
+
+      const locations = [
+        {
+          name: 'Kota Malang (Festival & Pendidikan)',
+          coord: [-7.9819,112.6265],
+          desc: 'Pusat aktivitas pendidikan, festival budaya, dan interaksi pendatang-lokal.'
+        },
+        {
+          name: 'Kota Batu (Agrowisata Apel)',
+          coord: [-7.8715,112.5289],
+          desc: 'Kebun apel, wisata petik buah, dan inovasi produk olahan.'
+        },
+        {
+          name: 'Gunung Bromo (Ritual Kasada)',
+          coord: [-7.9425,112.9530],
+          desc: 'Lokasi pelaksanaan Yadnya Kasada Suku Tengger.'
+        },
+        {
+          name: 'Pantai Balekambang (Wisata Pesisir)',
+          coord: [-8.4038,112.5275],
+          desc: 'Wisata pantai selatan dengan potensi ekonomi lokal.'
+        }
+      ];
+
+      // Custom emoji icons for better presentation
+      const iconFor = (emoji) => L.divIcon({ className: 'map-pin', html: `<span>${emoji}</span>`, iconSize: [32,32], iconAnchor: [16,16] });
+
+      const withEmoji = [
+        { ...locations[0], emoji: '🎓' },
+        { ...locations[1], emoji: '🍎' },
+        { ...locations[2], emoji: '⛰️' },
+        { ...locations[3], emoji: '🏖️' },
+      ];
+
+      withEmoji.forEach(loc => {
+        L.marker(loc.coord, { icon: iconFor(loc.emoji) }).addTo(map)
+          .bindPopup(`<strong>${loc.name}</strong><br><span class="small">${loc.desc}</span>`);
+      });
+
+      // Sesuaikan tampilan peta agar semua marker terlihat
+      const bounds = L.latLngBounds(locations.map(l => l.coord));
+      map.fitBounds(bounds, { padding: [20, 20] });
+
+      // Fokus pindah saat klik nav Peta
+      const petaLink = document.querySelector('.nav-link[href="#peta"]');
+      if (petaLink) {
+        petaLink.addEventListener('click', () => {
+          setTimeout(()=>{ map.invalidateSize(); }, 400); // pastikan ukuran peta benar setelah scroll
+        });
+      }
+    }
+  </script>
+
+  <script>
+    // Reveal on scroll (simple, no dependency)
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: .12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Section-specific color themes for progress bar
+    const sectionColors = {
+      identifikasi: 'linear-gradient(90deg,#2f6ea8,#6ba7d6)',
+      evaluasi: 'linear-gradient(90deg,#2f6ea8,#4fb88d)',
+      peta: 'linear-gradient(90deg,#a86a2f,#f7c35a)',
+      kesimpulan: 'linear-gradient(90deg,#523b8f,#a77bff)'
+    };
+
+    // Animated counters
+    const counters = document.querySelectorAll('[data-counter]');
+    const counterObserver = new IntersectionObserver((entries, ob) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          let current = 0;
+          const duration = 1200; // ms
+          const start = performance.now();
+          const step = (t) => {
+            const p = Math.min(1, (t - start) / duration);
+            current = Math.floor(target * p);
+            el.textContent = current + (target >= 30 ? '+' : '');
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          ob.unobserve(el);
+        }
+      })
+    }, { threshold: 0.6 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // Evaluasi table logic + skor + reset
+    const answerKey = ['Benar', 'Salah', 'Benar', 'Salah', 'Salah'];
+    let answered = 0;
+    let score = 0;
+    const scoreEl = document.getElementById('quiz-score');
+    const resetBtn = document.getElementById('quiz-reset');
+
+    function lockRow(row, correct) {
+      row.classList.remove('table-success', 'table-danger');
+      row.classList.add(correct ? 'table-success' : 'table-danger');
+      const buttons = row.querySelectorAll('button[data-choice]');
+      buttons.forEach(btn => { btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); });
+      const badge = row.querySelector('[data-feedback]');
+      if (badge) {
+        badge.className = 'badge ' + (correct ? 'bg-success' : 'bg-danger');
+        badge.textContent = correct ? 'Jawaban tepat' : 'Jawaban kurang tepat';
+      }
+      answered += 1;
+      if (correct) score += 1;
+      if (scoreEl) scoreEl.textContent = `Skor: ${score}/${answerKey.length}`;
+      if (resetBtn) resetBtn.disabled = false;
+    }
+
+    document.getElementById('quiz-body').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-choice]');
+      if (!btn) return;
+      const row = btn.closest('tr');
+      const index = [...row.parentElement.children].indexOf(row); // 0-based
+      const choice = btn.getAttribute('data-choice');
+      const correct = answerKey[index] === choice;
+      lockRow(row, correct);
+    });
+
+    // Reset evaluasi
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        const rows = document.querySelectorAll('#quiz-body tr');
+        rows.forEach(row => {
+          row.classList.remove('table-success', 'table-danger');
+          row.querySelectorAll('button[data-choice]').forEach(btn => {
+            btn.disabled = false; btn.removeAttribute('aria-disabled');
+          });
+          const badge = row.querySelector('[data-feedback]');
+          if (badge) { badge.className = 'badge bg-secondary-subtle text-dark'; badge.textContent = '—'; }
+        });
+        answered = 0; score = 0; scoreEl.textContent = `Skor: 0/${answerKey.length}`;
+        resetBtn.disabled = true;
+      });
+    }
+
+    // Back-to-top visibility + click
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backToTop.style.display = 'inline-flex';
+      else backToTop.style.display = 'none';
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Active nav highlight on scroll
+  const sections = ['identifikasi','peta','evaluasi','kesimpulan'];
+    const navMap = new Map(sections.map(id => [id, document.querySelector(`.nav-link[href="#${id}"]`)]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navMap.forEach(link => link && link.classList.remove('active'));
+          const link = navMap.get(e.target.id);
+          if (link) link.classList.add('active');
+          // Update progress bar color based on active section
+          const barSpan = document.querySelector('#scrollProgress span');
+          if (barSpan && sectionColors[e.target.id]) {
+            barSpan.style.background = sectionColors[e.target.id];
+          }
+        }
+      });
+    }, { threshold: 0.55 });
+    sections.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    
+    // Navbar elevation on scroll (remains sticky via fixed-top)
+    const navEl = document.querySelector('.navbar');
+    const progressBar = document.querySelector('#scrollProgress span');
+    const progressWrapper = document.getElementById('scrollProgress');
+    const heroEl = document.querySelector('.hero');
+    const onScroll = () => {
+      const y = window.scrollY;
+      // Elevation toggle
+      if (y > 6) navEl && navEl.classList.add('scrolled'); else navEl && navEl.classList.remove('scrolled');
+      // Shrink toggle
+      if (y > 60) navEl && navEl.classList.add('shrink'); else navEl && navEl.classList.remove('shrink');
+      // Progress bar visibility (show after passing hero area ~80%)
+      if (progressWrapper && heroEl) {
+        const trigger = heroEl.offsetHeight * 0.5; // show after half hero scrolled
+        if (y > trigger) progressWrapper.classList.add('visible'); else progressWrapper.classList.remove('visible');
+      }
+      // Progress width
+      if (progressBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (y / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

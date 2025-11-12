@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Harmoni Malang Favicon</title>
+  <desc id="desc">Ikon bergambar gunung dengan gradasi biru, melambangkan Bromo dan harmoni Malang.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2f6ea8"/>
+      <stop offset="100%" stop-color="#2a6093"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffd66e"/>
+      <stop offset="100%" stop-color="#ffb24c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded background -->
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#bg)"/>
+
+  <!-- Sun -->
+  <circle cx="360" cy="172" r="42" fill="url(#sun)" opacity="0.9"/>
+
+  <!-- Mountain base -->
+  <path d="M96 360 L192 240 L248 300 L308 220 L416 360 Z" fill="#0e1c2a" opacity="0.28"/>
+
+  <!-- Foreground mountain -->
+  <path d="M120 360 L228 230 L260 270 L292 244 L392 360 Z" fill="#183047"/>
+
+  <!-- Snow caps -->
+  <path d="M228 230 L248 255 L260 244 L268 252 L292 244 L274 222 L260 230 L248 222 Z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="380" rx="180" ry="20" fill="#000" opacity="0.08"/>
+</svg>
